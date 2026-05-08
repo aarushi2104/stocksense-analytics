@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockSense Analytics</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <strong>StockSense</strong>
+            <span>Retail analytics</span>
+          </div>
+        </div>
+        <nav>
+          <a class="active" href="#overview">Overview</a>
+          <a href="#products">Products</a>
+          <a href="#inventory">Inventory</a>
+          <a href="#customers">Customers</a>
+        </nav>
+        <div class="upload-panel">
+          <label for="salesFile">Sales CSV</label>
+          <input id="salesFile" type="file" accept=".csv,text/csv" />
+          <button id="uploadSales">Upload Sales</button>
+          <label for="inventoryFile">Inventory CSV</label>
+          <input id="inventoryFile" type="file" accept=".csv,text/csv" />
+          <button id="uploadInventory">Upload Inventory</button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Small business command center</p>
+            <h1>Inventory & Sales Analytics</h1>
+          </div>
+          <div class="actions">
+            <a class="ghost-button" href="/api/export?table=sales">Export Sales</a>
+            <a class="ghost-button" href="/api/export?table=inventory">Export Inventory</a>
+          </div>
+        </header>
+
+        <section id="overview" class="kpi-grid">
+          <article class="metric">
+            <span>Total Revenue</span>
+            <strong id="revenue">$0</strong>
+          </article>
+          <article class="metric">
+            <span>Orders</span>
+            <strong id="orders">0</strong>
+          </article>
+          <article class="metric">
+            <span>Units Sold</span>
+            <strong id="units">0</strong>
+          </article>
+          <article class="metric">
+            <span>Avg. Order Value</span>
+            <strong id="aov">$0</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel wide">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Revenue trend</p>
+                <h2>Actuals + 14-day forecast</h2>
+              </div>
+              <span id="updated" class="status-pill">Loading</span>
+            </div>
+            <canvas id="revenueChart" width="900" height="320"></canvas>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Category mix</p>
+                <h2>Revenue by category</h2>
+              </div>
+            </div>
+            <div id="categoryBars" class="bars"></div>
+          </article>
+        </section>
+
+        <section id="products" class="content-grid">
+          <article class="panel wide">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Product performance</p>
+                <h2>Top products</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Units</th>
+                    <th>Revenue</th>
+                  </tr>
+                </thead>
+                <tbody id="productRows"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article id="inventory" class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Operations</p>
+                <h2>Low-stock alerts</h2>
+              </div>
+            </div>
+            <div id="alerts" class="alert-list"></div>
+          </article>
+        </section>
+
+        <section id="customers" class="content-grid">
+          <article class="panel wide">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Customer analytics</p>
+                <h2>RFM customer segments</h2>
+              </div>
+            </div>
+            <div id="segments" class="segment-grid"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

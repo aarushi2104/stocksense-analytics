@@ -1,0 +1,11 @@
+product_id,product_name,category,stock,reorder_level,supplier
+P-100,Aurora Coffee Beans,Grocery,34,25,Northline Foods
+P-101,Copper Desk Lamp,Home,12,18,LumenWorks
+P-102,Bamboo Notebook,Office,85,40,PaperTrail Co
+P-103,Trail Water Bottle,Outdoor,21,30,Peak Supply
+P-104,Linen Tote Bag,Fashion,46,20,Threadbox
+P-105,NoiseBlock Earbuds,Electronics,9,15,Signal House
+P-106,Citrus Hand Soap,Grocery,62,28,Northline Foods
+P-107,Ergo Mouse Pad,Office,17,22,PaperTrail Co
+P-108,Metro Backpack,Fashion,28,24,Threadbox
+P-109,Smart LED Strip,Electronics,14,20,LumenWorks
